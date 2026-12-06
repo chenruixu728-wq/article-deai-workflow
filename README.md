@@ -2,7 +2,7 @@
 
 An Agent Skill providing an end-to-end de-AI and academic quality workflow for long-form reports, essays, and papers across Markdown, DOCX, LaTeX, and PDF pipelines.
 
-It combines surface humanization via [`blader/humanizer`](https://github.com/blader/humanizer), free dual-proxy AI detection (**ZeroGPT** + **Scribbr / QuillBot**), targeted **StealthWriter** perplexity breaking, minimal-diff technical repair (`85%–95%` retention), and a final rubric-aligned scalpel audit (`<2%` prose churn) to lower strict AI-detection scores while preserving factual, mathematical, and formatting accuracy.
+It bundles the [`blader/humanizer`](https://github.com/blader/humanizer) (v4.0.0, MIT) surface-humanization rulebook directly—requiring **zero external skill dependencies**—and combines it with free dual-proxy AI detection (**ZeroGPT** + **Scribbr / QuillBot**), targeted **StealthWriter** perplexity breaking, minimal-diff technical repair (`85%–95%` retention), and a final rubric-aligned scalpel audit (`<2%` prose churn) to lower strict AI-detection scores while preserving factual, mathematical, and formatting accuracy.
 
 ## Repository Structure
 
@@ -10,7 +10,9 @@ It combines surface humanization via [`blader/humanizer`](https://github.com/bla
 article-deai-workflow/
 ├── SKILL.md                                     # Core skill definition & staged SOP
 ├── README.md                                    # Overview & installation guide
+├── THIRD_PARTY_NOTICES.md                       # Upstream MIT attribution for blader/humanizer
 └── references/
+    ├── humanizer-rules.md                       # Bundled blader/humanizer v4.0.0 rulebook (loaded in Stage 1)
     ├── ai-patterns-and-repair-checklist.md      # Hard guardrails, Stage 3 repair & Stage 5 audit checklists
     └── rewrite-examples.md                      # Domain-neutral calibration examples for Stages 1, 3, and 5
 ```
@@ -22,7 +24,7 @@ The skill runs as a gated 6-stage pipeline (with explicit user pause gates befor
 | Stage | Purpose | Key Output |
 | :--- | :--- | :--- |
 | **Stage 0** | Intake, requirements check & invariant lock | Invariant Manifest + intake summary (**Pause Gate 1**) |
-| **Stage 1** | Surface humanization (`humanizer`) + free dual-proxy baseline | ZeroGPT + Scribbr baseline table & WHITE/TARGET zones (**Pause Gate 2**) |
+| **Stage 1** | Surface humanization (bundled `humanizer-rules.md`) + free dual-proxy baseline | ZeroGPT + Scribbr baseline table & WHITE/TARGET zones (**Pause Gate 2**) |
 | **Stage 2** | Targeted perplexity breaking via StealthWriter | `original <-> stealth_raw` manifest (**Pause Gate 3** on login/CAPTCHA) |
 | **Stage 3** | Minimal-diff surgical technical repair (`85%–95%` retention) | Repair log + clean rebuild & visual QA |
 | **Stage 4** | Dual-proxy convergence loop (max 1–2 point-kill mini-rounds) | Version-by-version comparison table (**Pause Gate 4**) |
@@ -39,8 +41,7 @@ The skill runs as a gated 6-stage pipeline (with explicit user pause gates befor
 
 ## Installation
 
-### Companion Dependency
-Stage 1 invokes the sibling global skill `humanizer` ([`blader/humanizer`](https://github.com/blader/humanizer)). Install it alongside this skill.
+This skill is **fully self-contained** (`blader/humanizer` v4.0.0 is bundled in `references/humanizer-rules.md` under its MIT license; see [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md)). No separate companion skill is required.
 
 ### Clone into Your Agent Skills Directory
 

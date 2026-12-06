@@ -2,13 +2,14 @@
 name: article-deai-workflow
 description: >-
   End-to-end de-AI and academic quality workflow for long-form reports, essays,
-  and papers across Markdown, DOCX, LaTeX, and PDF pipelines. Combines the
-  installed `humanizer` (blader/humanizer) skill, free dual-proxy AI detection
-  (ZeroGPT + Scribbr/QuillBot), targeted StealthWriter perplexity-breaking with
-  minimal-diff technical repair, and a final rubric-aligned scalpel logic/data
-  audit. Use when the user asks to lower AI detection rate, pass strict AI
-  checkers (e.g., Turnitin <20%), or deplagiarize a draft without losing
-  factual, mathematical, or formatting accuracy.
+  and papers across Markdown, DOCX, LaTeX, and PDF pipelines. Bundles the
+  `blader/humanizer` (v4.0.0) surface-de-AI rulebook alongside free dual-proxy
+  AI detection (ZeroGPT + Scribbr/QuillBot), targeted StealthWriter
+  perplexity-breaking with minimal-diff technical repair, and a final
+  rubric-aligned scalpel logic/data audit. Use when the user asks to lower AI
+  detection rate, pass strict AI checkers (e.g., Turnitin <20%), or
+  deplagiarize a draft without losing factual, mathematical, or formatting
+  accuracy.
 ---
 
 # Article De-AI & Academic Precision Workflow
@@ -18,8 +19,8 @@ progression: `~100%` baseline -> `~69%` after surface humanization -> `<20%` /
 `*%` after targeted perplexity-breaking + minimal-diff repair) while passing
 rubric-level academic, logical, and formatting standards.
 
-**Companion skill & progressive-disclosure references:**
-- **Stage 1** invokes the sibling global skill `humanizer` (`blader/humanizer`).
+**Self-contained progressive-disclosure references (zero external skill dependencies):**
+- Before **Stage 1** surface humanization, read [humanizer-rules.md](./references/humanizer-rules.md) (bundled `blader/humanizer` v4.0.0 rulebook, MIT; see [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)).
 - Before **Stage 3** repair, read [ai-patterns-and-repair-checklist.md](./references/ai-patterns-and-repair-checklist.md).
 - When calibrating minimal-diff repair or Stage 5 scalpel edits, read [rewrite-examples.md](./references/rewrite-examples.md).
 
@@ -47,10 +48,10 @@ rubric-level academic, logical, and formatting standards.
 - **Output Format**: Intake table (`Source | Prose Words | Invariants Count | Format/Limit Rules | Footer Policy`) + open questions.
 - **⏸️ PAUSE GATE 1 (Wait for User Confirmation)**: Confirm target AI threshold (default: ZeroGPT `<=15%–20%`, Scribbr `<=5%`, Turnitin `<20%`), target register/genre, StealthWriter daily quota availability, `<rubric_file>` location, and whether any prior official detector report exists.
 
-### Stage 1: Surface Humanization (`humanizer` Skill) + Dual-Proxy Baseline
+### Stage 1: Surface Humanization (Bundled `humanizer` Rules) + Dual-Proxy Baseline
 - **Goal**: Strip surface AI tells into a clean base draft and obtain a zero-cost dual-proxy risk map.
 - **Actions**:
-  1. Load and apply the installed **`humanizer`** (`blader/humanizer`) skill across body prose (keeping coherent paragraphs; do NOT touch tables, references, code, or invariants). For long documents, shard non-overlapping sections in parallel and verify invariants before compiling `<version_n+1>`.
+  1. Read [humanizer-rules.md](./references/humanizer-rules.md) and apply the bundled **`blader/humanizer`** rulebook across body prose (keeping coherent paragraphs; do NOT touch tables, references, code, or invariants). For long documents, shard non-overlapping sections in parallel and verify invariants before compiling `<version_n+1>`.
   2. Extract body prose into detector-safe chunks (`<=850` words / `<=15,000` chars) matching natural section boundaries.
   3. Run free dual-proxy scans via browser (never bypass CAPTCHA/login; if a site blocks, switch cleanly):
      - **ZeroGPT** (`https://www.zerogpt.com/`): perplexity-sensitive proxy; record chunk `%` and exact flagged paragraphs.
