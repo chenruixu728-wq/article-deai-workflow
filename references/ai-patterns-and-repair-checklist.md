@@ -11,7 +11,8 @@ Read this file before **Stage 3 (Surgical Repair)** and **Stage 5 (Rubric & Logi
 - **Don't shatter prose into excessive bullet lists**: Replacing cohesive academic paragraphs with dozens of bullet items yields poor Turnitin reduction (empirically ~13pp) while breaking document flow.
 - **Don't touch WHITE / `0%`-cleared paragraphs or captions**: Re-editing already-cleared text risks flipping it back to flagged.
 - **Don't re-polish StealthWriter output into sleek LLM prose**: Smoothing slightly plain wording back into textbook symmetry destroys perplexity perturbation and immediately bounces ZeroGPT/Turnitin back up.
-- **Don't bypass auth/CAPTCHA or submit to repository-storing checkers**: Pause at Gate 3 for manual login/CAPTCHA; always warn the user to select **No-Repository** mode on institutional checkers to avoid 100% self-plagiarism upon official submission.
+- **Don't probe ZeroGPT/Scribbr with `curl`/Python HTTP scripts or misdiagnose ad overlays as anti-bot**: Direct HTTP clients trigger Cloudflare `403` immediately—always use an interactive browser. On ZeroGPT, dismiss ad overlays or refocus the textarea instead of assuming anti-scraping.
+- **Don't bypass auth/CAPTCHA or submit to repository-storing checkers**: Pause at Gate 3 (or during Stage 1/4 scans) for manual login or Cloudflare Turnstile—or export copy-ready `chunk_N.txt` files so the user can paste and return scores. Always warn the user to select **No-Repository** mode on institutional checkers to avoid 100% self-plagiarism upon official submission.
 
 ### Language & Style
 - **Don't leave stock AI vocabulary or mechanical transitions**:
@@ -34,7 +35,7 @@ Read this file before **Stage 3 (Surgical Repair)** and **Stage 5 (Rubric & Logi
 ### Writing & Rhythm
 - **Do keep natural sentence-length variety** (mix 8–15 word crisp sentences with 20–35 word technical explanations) and match the target genre (academic / official / media).
 - **Do shorten verbose template captions** (`Comprehensive comparison of X across Y demonstrating Z` -> `X vs. Y comparison (condition Z)`) while keeping exact `Figure N.` / `Table N.` numbering.
-- **Do enforce 85%–95% word retention** against raw StealthWriter text during Stage 3 repair, and **`<2%` total prose churn** during Stage 5 final academic scalpel edits.
+- **Do enforce `>=85%` word retention (typically `85%–98%`)** against raw StealthWriter text during Stage 3 repair (never make extra edits just to drop below `95%`), and **`<2%` total prose churn** during Stage 5 final academic scalpel edits.
 
 ### 6-Class Technical Repair Checklist (Stage 3)
 Check EVERY StealthWriter paragraph against the Invariant Manifest:

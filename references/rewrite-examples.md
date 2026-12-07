@@ -1,7 +1,7 @@
 # Concise Rewrite & Surgical Repair Examples
 
 Use these 3 domain-neutral pairs to calibrate Stage 1 (`humanizer`), Stage 3
-(85%–95% minimal-diff repair), and Stage 5 (`<2%` rubric/logic scalpel edits).
+(`>=85%` minimal-diff repair), and Stage 5 (`<2%` rubric/logic scalpel edits).
 
 ---
 

@@ -31,7 +31,7 @@ rubric-level academic, logical, and formatting standards.
 1. **Default to Blind Pre-Submission Mode**: Assume NO paid official report (e.g., Turnitin) exists upfront. Use **ZeroGPT** (perplexity proxy) + **Scribbr / QuillBot** (stylistic proxy) to measure and converge risk before any paid check or submission. Use an official report only as an optional rescue map if the user supplies one.
 2. **Never Waste a Pass Over-Splitting Into Bullets**: Empirically, shattering normal prose into dozens of bullet points only yields marginal drops (e.g., `69% -> 56%`) while hurting academic cohesion. Preserve clean paragraph structure unless the genre requires lists.
 3. **White-Zone Immunity**: Never modify paragraphs, sentences, or captions already verified `0%` on ZeroGPT (or marked human/white in an official report).
-4. **85%–95% Retention on Technical Repair**: After running StealthWriter, repair ONLY concrete factual, mathematical, identifier, citation, or grammar defects. Never re-polish plain phrasing back into sleek LLM prose, or the AI score rebounds.
+4. **`>=85%` Retention on Technical Repair (Typically `85%–98%`)**: After running StealthWriter, repair ONLY concrete factual, mathematical, identifier, citation, or grammar defects. Never re-polish plain phrasing back into sleek LLM prose (or make extra edits just to drop below `95%`), or the AI score rebounds.
 5. **Final Rubric Scalpel Pass (`<2%` Churn)**: After clearing AI targets, audit against the assignment rubric/marking scheme and apply surgical fixes (`<2%` total prose churn) ONLY for severe academic, logical, or data errors so the cleared AI score stays intact.
 6. **Non-Destructive Versioning & Metadata Hygiene**: Write every iteration to a new version (`<version_n+1>`), never overwrite `<version_n>`, omit draft version tags (`v01`, `v02`) from page footers unless requested, and NEVER mention de-AI/humanizer tool names in deliverable metadata (`version.json`, README, changelogs, document properties).
 
@@ -53,9 +53,10 @@ rubric-level academic, logical, and formatting standards.
 - **Actions**:
   1. Read [humanizer-rules.md](./references/humanizer-rules.md) and apply the bundled **`blader/humanizer`** rulebook across body prose (keeping coherent paragraphs; do NOT touch tables, references, code, or invariants). For long documents, shard non-overlapping sections in parallel and verify invariants before compiling `<version_n+1>`.
   2. Extract body prose into detector-safe chunks (`<=850` words / `<=15,000` chars) matching natural section boundaries.
-  3. Run free dual-proxy scans via browser (never bypass CAPTCHA/login; if a site blocks, switch cleanly):
-     - **ZeroGPT** (`https://www.zerogpt.com/`): perplexity-sensitive proxy; record chunk `%` and exact flagged paragraphs.
+  3. Run free dual-proxy scans ONLY through a **real interactive browser** (NEVER use `curl`, Python `requests`, or HTTP scripts, which immediately trigger Cloudflare `403` on ZeroGPT/Scribbr):
+     - **ZeroGPT** (`https://www.zerogpt.com/`): perplexity-sensitive proxy; record chunk `%` and exact flagged paragraphs. Note: ZeroGPT frequently renders ad overlays that block clicks or obscure the textarea—dismiss/close overlays or scroll/refocus the input element rather than misdiagnosing DOM obstruction as anti-scraping.
      - **Scribbr AI Detector** (`https://www.scribbr.com/ai-detector/`, embedded QuillBot engine, `<=1,200` words/scan): stylistic & `AI-refined` proxy; record `%`, breakdown, and flagged spans.
+     - **CAPTCHA / Turnstile / Rate-Limit Fallback**: Never bypass Cloudflare Turnstile, CAPTCHA, or login gates. If a real human-verification prompt or IP rate-limit triggers, pause with the browser tab open so the user can complete verification and resume—OR export clean copy-ready `chunk_N.txt` files so the user can paste them manually and return the scores without stalling the pipeline.
   4. **Zone Assignment**:
      - *Default (No Official Report)*: Freeze paragraphs already `0%` on ZeroGPT as **WHITE (Skip)**; mark remaining ZeroGPT-flagged paragraphs (especially long analytical/discussion blocks) and verbose template captions as **TARGET**.
      - *Optional Rescue (Official Report Provided)*: Lock ALL officially cleared (white) paragraphs and captions 100% verbatim; mark ONLY flagged blocks as **TARGET**.
@@ -72,7 +73,7 @@ rubric-level academic, logical, and formatting standards.
   5. Separately shorten flagged formulaic figure/table captions into concise, plain descriptive phrases while preserving exact `Figure N.` / `Table N.` prefixes.
 - **Output Format**: Paired `original <-> stealth_raw` JSON manifest + quota usage summary (`used / daily_cap`).
 
-### Stage 3: Minimal-Diff Surgical Technical Repair (85%–95% Retention)
+### Stage 3: Minimal-Diff Surgical Technical Repair (`>=85%` Retention)
 - **Goal**: Fix every factual, mathematical, code, citation, and grammar corruption introduced by StealthWriter without reverting its non-LLM phrasing.
 - **Actions**:
   1. Read [ai-patterns-and-repair-checklist.md](./references/ai-patterns-and-repair-checklist.md) and [rewrite-examples.md](./references/rewrite-examples.md).
@@ -83,14 +84,14 @@ rubric-level academic, logical, and formatting standards.
      - Swapped domain metrics (`micro` vs `macro`, `weights` vs `parameters`) or corrupted code/API/sample strings;
      - Dropped citations, case-sensitive `Figure N` / `Table N` callouts, or dynamic f-string bindings;
      - Stutter loops, duplicate headings, curly quotes, or broken grammar.
-  4. Measure word retention against raw StealthWriter output and keep it inside **85%–95%** (lower only when heavy hallucinations require reconstruction).
+  4. Measure word retention against raw StealthWriter output and keep it **`>=85%`** (typically **`85%–98%`**; do NOT add unnecessary rewrites just to push retention below `95%`, and drop below `85%` only when heavy hallucinations require reconstruction).
   5. Rebuild `<version_n+1>` across all required formats (`.tex` / `.docx` / `.pdf` / cover word count), verify `0` compiler errors/warnings/overfull boxes, visually inspect rendered PDF pages (no 1-word blank spill pages, widows, or clipping), confirm version-free page footers, and keep metadata free of tool names.
 - **Output Format**: Repair log (`Paragraph ID | Retention % | Defects Fixed`) + build & visual QA pass summary.
 
 ### Stage 4: Dual-Proxy Convergence Loop (ZeroGPT + Scribbr)
 - **Goal**: Confirm real perplexity drop and eliminate stubborn residual segments before formal verification.
 - **Actions**:
-  1. Re-scan modified chunks on **ZeroGPT** and **Scribbr** using identical chunk boundaries.
+  1. Re-scan modified chunks on **ZeroGPT** and **Scribbr** via the interactive browser using identical chunk boundaries (applying the same ad-overlay handling and Turnstile/CAPTCHA pause-or-`chunk_N.txt` fallback from Stage 1).
   2. Check target exit thresholds (calibrate to user goal): overall weighted **ZeroGPT `<=15%–20%`**, **Scribbr `<=5%`** (`0% AI-refined`), and zero high-risk clusters in key sections.
   3. **Targeted Point-Kill (Max 1–2 Mini-Rounds)**:
      - Watch for **sliding-window spillover** (editing one paragraph can tip adjacent untouched paragraphs on ZeroGPT).

@@ -2,7 +2,7 @@
 
 An Agent Skill providing an end-to-end de-AI and academic quality workflow for long-form reports, essays, and papers across Markdown, DOCX, LaTeX, and PDF pipelines.
 
-It bundles the [`blader/humanizer`](https://github.com/blader/humanizer) (v4.0.0, MIT) surface-humanization rulebook directly—requiring **zero external skill dependencies**—and combines it with free dual-proxy AI detection (**ZeroGPT** + **Scribbr / QuillBot**), targeted **StealthWriter** perplexity breaking, minimal-diff technical repair (`85%–95%` retention), and a final rubric-aligned scalpel audit (`<2%` prose churn) to lower strict AI-detection scores while preserving factual, mathematical, and formatting accuracy.
+It bundles the [`blader/humanizer`](https://github.com/blader/humanizer) (v4.0.0, MIT) surface-humanization rulebook directly—requiring **zero external skill dependencies**—and combines it with free dual-proxy AI detection (**ZeroGPT** + **Scribbr / QuillBot** via interactive browser with Turnstile fallback), targeted **StealthWriter** perplexity breaking, minimal-diff technical repair (`>=85%` retention, typically `85%–98%`), and a final rubric-aligned scalpel audit (`<2%` prose churn) to lower strict AI-detection scores while preserving factual, mathematical, and formatting accuracy.
 
 ## Repository Structure
 
@@ -26,7 +26,7 @@ The skill runs as a gated 6-stage pipeline (with explicit user pause gates befor
 | **Stage 0** | Intake, requirements check & invariant lock | Invariant Manifest + intake summary (**Pause Gate 1**) |
 | **Stage 1** | Surface humanization (bundled `humanizer-rules.md`) + free dual-proxy baseline | ZeroGPT + Scribbr baseline table & WHITE/TARGET zones (**Pause Gate 2**) |
 | **Stage 2** | Targeted perplexity breaking via StealthWriter | `original <-> stealth_raw` manifest (**Pause Gate 3** on login/CAPTCHA) |
-| **Stage 3** | Minimal-diff surgical technical repair (`85%–95%` retention) | Repair log + clean rebuild & visual QA |
+| **Stage 3** | Minimal-diff surgical technical repair (`>=85%` retention) | Repair log + clean rebuild & visual QA |
 | **Stage 4** | Dual-proxy convergence loop (max 1–2 point-kill mini-rounds) | Version-by-version comparison table (**Pause Gate 4**) |
 | **Stage 5** | Rubric evaluation & scalpel academic/logic/data audit (`<2%` churn) | Exact churn report, `Before -> After` table & final build (**Pause Gate 5**) |
 
@@ -35,7 +35,7 @@ The skill runs as a gated 6-stage pipeline (with explicit user pause gates befor
 - **Default to Blind Pre-Submission Mode**: Converge risk using free ZeroGPT (perplexity) + Scribbr/QuillBot (stylistic) proxies before any paid/institutional check.
 - **White-Zone Immunity**: Never modify paragraphs or captions already cleared at `0%` (or marked white in an official report).
 - **Preserve Paragraph Cohesion**: Avoid shattering cohesive academic prose into excessive bullet lists.
-- **85%–95% Retention on Technical Repair**: Fix only concrete factual, mathematical, code, citation, or grammar defects—never re-polish StealthWriter prose back into sleek LLM style.
+- **`>=85%` Retention on Technical Repair (Typically `85%–98%`)**: Fix only concrete factual, mathematical, code, citation, or grammar defects—never re-polish StealthWriter prose back into sleek LLM style or make unnecessary edits just to drop below `95%`.
 - **Final Scalpel Pass (`<2%` Churn)**: Fix only severe rubric, logical, or data errors after clearing AI targets.
 - **Non-Destructive Versioning & Clean Metadata**: Write every pass to `<version_n+1>`, omit draft tags from footers unless requested, and keep de-AI tool names out of deliverable metadata.
 
